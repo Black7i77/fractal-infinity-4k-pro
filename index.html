@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#030409">
+  <meta name="description" content="Fractal Infinity 4K Pro — a cinematic real-time Mandelbrot and Julia explorer.">
+  <title>Fractal Infinity 4K Pro</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="boot" id="boot" aria-live="polite">
+    <div class="boot-orbit"><span></span><span></span><span></span></div>
+    <strong>FRACTAL INFINITY</strong>
+    <small>INITIALISING 4K ENGINE</small>
+  </div>
+
+  <canvas id="fractal" aria-label="Interactive fractal explorer"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="scan" aria-hidden="true"></div>
+
+  <header class="topbar glass">
+    <a class="brand" href="#" id="brandHome" aria-label="Reset to the Mandelbrot set">
+      <span class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><path d="M7.5 24c0-7 4.8-12 10.6-12 5.6 0 8.7 4.3 12 12 3.2 7.2 5.2 9 7.8 9 2.7 0 4.8-3 4.8-9s-2.1-9-4.8-9c-2.6 0-4.6 1.8-7.8 9-3.3 7.7-6.4 12-12 12C12.3 36 7.5 31 7.5 24Z"/></svg>
+      </span>
+      <span class="brand-copy">
+        <strong>FRACTAL INFINITY</strong>
+        <small>4K PRO EXPLORER</small>
+      </span>
+    </a>
+
+    <div class="engine-status" aria-label="Renderer status">
+      <span class="status-dot"></span>
+      <span>
+        <small>LIVE ENGINE</small>
+        <strong id="resolutionBadge">AUTO</strong>
+      </span>
+    </div>
+
+    <div class="top-actions">
+      <button class="control-button subtle" id="discoverBtn" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4L12 3Z"/></svg>
+        Discover
+      </button>
+      <button class="control-button primary" id="journeyBtn" type="button">
+        <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7V5Z"/></svg>
+        <span id="journeyLabel">Start deep zoom</span>
+      </button>
+      <button class="icon-button" id="settingsBtn" type="button" aria-label="Open studio controls">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06A1.7 1.7 0 0 0 15 19.38a1.7 1.7 0 0 0-1 .62 1.7 1.7 0 0 0-.38 1.1V21h-4v-.09A1.7 1.7 0 0 0 8.62 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.22 15a1.7 1.7 0 0 0-.62-1 1.7 1.7 0 0 0-1.1-.38H2.4v-4h.09A1.7 1.7 0 0 0 4 8.62a1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.83-2.83.06.06A1.7 1.7 0 0 0 8.38 4a1.7 1.7 0 0 0 1-.62A1.7 1.7 0 0 0 9.76 2.3V2.2h4v.09A1.7 1.7 0 0 0 14.78 4a1.7 1.7 0 0 0 1.88-.34l.06-.06 2.83 2.83-.06.06A1.7 1.7 0 0 0 19.18 8a1.7 1.7 0 0 0 .62 1 1.7 1.7 0 0 0 1.1.38h.1v4h-.09A1.7 1.7 0 0 0 19.4 15Z"/></svg>
+      </button>
+      <button class="icon-button" id="fullscreenBtn" type="button" aria-label="Toggle fullscreen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M21 16v5h-5"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero" id="hero" aria-live="polite">
+    <div class="hero-rule"></div>
+    <span class="eyebrow" id="locationName">THE MANDELBROT SET</span>
+    <h1 id="heroTitle">Go beyond<br>the visible.</h1>
+    <p id="heroText">A genuine mathematical universe rendered live by your graphics card.</p>
+    <div class="hero-meta">
+      <span><i></i> Real-time WebGL</span>
+      <span><i></i> Deep precision</span>
+      <span><i></i> 4K export</span>
+    </div>
+  </section>
+
+  <aside class="drawer" id="drawer" aria-label="Fractal studio controls">
+    <div class="drawer-head">
+      <div>
+        <span class="eyebrow">FRACTAL STUDIO</span>
+        <h2>Shape the universe</h2>
+      </div>
+      <button class="icon-button compact" id="closeDrawerBtn" type="button" aria-label="Close controls">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="quality-card">
+        <div>
+          <span class="quality-kicker">RENDER QUALITY</span>
+          <strong id="qualityTitle">Adaptive Ultra</strong>
+          <small id="qualityDescription">Sharp while still responsive</small>
+        </div>
+        <span class="quality-chip" id="qualityChip">AUTO</span>
+      </div>
+
+      <label class="field">
+        <span>Resolution mode</span>
+        <select id="quality">
+          <option value="auto">Adaptive Ultra</option>
+          <option value="4k">True 4K Ultra</option>
+          <option value="native">Native display</option>
+          <option value="performance">Performance</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>Fractal</span>
+        <select id="fractalType">
+          <option value="mandelbrot">Mandelbrot</option>
+          <option value="julia">Julia</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>Colour grade</span>
+        <select id="palette">
+          <option value="chrome">Liquid chrome</option>
+          <option value="aurora">Aurora spectrum</option>
+          <option value="violet">Electric violet</option>
+          <option value="solar">Solar gold</option>
+          <option value="ice">Polar ice</option>
+          <option value="obsidian">Obsidian silver</option>
+        </select>
+      </label>
+
+      <div class="palette-preview" id="palettePreview" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <label class="field slider-field">
+        <span><span>Fractal detail</span><output id="detailValue">640</output></span>
+        <input id="detail" type="range" min="220" max="1400" step="20" value="640">
+      </label>
+
+      <label class="field slider-field">
+        <span><span>Metallic light</span><output id="lightValue">72%</output></span>
+        <input id="light" type="range" min="0" max="100" step="1" value="72">
+      </label>
+
+      <label class="field slider-field">
+        <span><span>Colour motion</span><output id="flowValue">48%</output></span>
+        <input id="flow" type="range" min="0" max="100" step="1" value="48">
+      </label>
+
+      <div class="julia-panel" id="juliaPanel" hidden>
+        <label class="field slider-field">
+          <span><span>Julia X</span><output id="juliaXValue">−0.745</output></span>
+          <input id="juliaX" type="range" min="-1" max="1" step="0.001" value="-0.745">
+        </label>
+        <label class="field slider-field">
+          <span><span>Julia Y</span><output id="juliaYValue">0.113</output></span>
+          <input id="juliaY" type="range" min="-1" max="1" step="0.001" value="0.113">
+        </label>
+      </div>
+
+      <div class="action-grid">
+        <button id="resetBtn" type="button">Reset view</button>
+        <button id="copyBtn" type="button">Copy location</button>
+        <button id="exportBtn" class="accent-action" type="button">Export 4K PNG</button>
+        <button id="cinemaBtn" type="button">Cinema mode</button>
+      </div>
+
+      <div class="system-card">
+        <div><span>FRAME BUFFER</span><strong id="renderResolution">—</strong></div>
+        <div><span>PRECISION</span><strong id="precisionLabel">STANDARD</strong></div>
+        <div><span>PORTALS</span><strong id="portalValue">0</strong></div>
+      </div>
+
+      <div class="drawer-note">
+        <strong>Navigation</strong>
+        <span>Wheel to zoom · Drag to move · Double-click to dive · Space starts the journey · R resets</span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="scrim" id="scrim"></div>
+
+  <footer class="hud glass">
+    <div class="hud-item">
+      <span>ZOOM</span>
+      <strong id="zoomValue">1.00×</strong>
+    </div>
+    <div class="hud-divider"></div>
+    <div class="hud-item coordinates">
+      <span>COORDINATES</span>
+      <strong id="coordinates">−0.500000000 · 0.000000000</strong>
+    </div>
+    <div class="hud-divider"></div>
+    <div class="hud-item depth">
+      <span>SESSION DEPTH</span>
+      <strong id="depthValue">0.00</strong>
+    </div>
+    <div class="hud-divider desktop-only"></div>
+    <div class="hud-item render desktop-only">
+      <span>OUTPUT</span>
+      <strong id="outputValue">AUTO</strong>
+    </div>
+    <div class="depth-line"><span id="depthFill"></span></div>
+  </footer>
+
+  <div class="journey-card glass" id="journeyCard">
+    <span class="journey-pulse"></span>
+    <div>
+      <small>DEEP ZOOM ACTIVE</small>
+      <strong id="journeyDestination">Seahorse Valley</strong>
+    </div>
+  </div>
+
+  <div class="export-overlay" id="exportOverlay" aria-live="polite">
+    <div class="export-spinner"></div>
+    <strong>Rendering 4K frame</strong>
+    <small>3840 × 2160 PNG</small>
+  </div>
+
+  <div class="toast glass" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
