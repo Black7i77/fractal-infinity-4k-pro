@@ -48,3 +48,7 @@ You can choose another port:
 The default **True 4K Ultra** mode renders a 4K-class internal frame buffer matched to the browser window's aspect ratio. On a 16:9 display this is 3840 × 2160. The **Export 4K PNG** button always creates a dedicated 3840 × 2160 fractal image when the GPU supports that viewport size.
 
 A mathematical fractal has unlimited theoretical detail, but physical computers have finite numerical precision. This explorer uses enhanced precision and then transitions through genuine Mandelbrot landmarks to keep the journey continuing cleanly instead of collapsing into large square pixels.
+
+## Licence
+
+Original code and documentation are [source-available under the fractal-infinity-4k-pro Non-Commercial Licence 1.0](LICENSE). Free personal and educational use, modification and sharing are permitted for non-commercial purposes with attribution. Commercial use, including resale and internal business use, requires prior written permission. Third-party terms and earlier grants remain in force. [Previous licence](https://github.com/Black7i77/fractal-infinity-4k-pro/blob/11ca655411b577d72451fac9af8986792820c9c3/LICENSE). See [licensing details](LICENSING.md).
